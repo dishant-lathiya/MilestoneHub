@@ -1,0 +1,84 @@
+<div class="list-container">
+    <div class="list-header glass-panel">
+        <div class="title-section">
+            <h2>Products</h2>
+            <p>Manage your inventory items</p>
+        </div>
+        <div class="actions">
+            <div class="search-box">
+                <span class="material-icons">search</span>
+                <input type="text" [(ngModel)]="searchQuery" placeholder="Search by name, SKU or category...">
+            </div>
+            <button routerLink="/products/new" class="btn btn-primary">
+                <span class="material-icons">add</span>
+                Add Product
+            </button>
+        </div>
+    </div>
+
+    <div *ngIf="loading" class="loading-state">
+        <div class="spinner"></div>
+        <p>Loading products...</p>
+    </div>
+
+    <div *ngIf="error" class="error-message">
+        {{ error }}
+    </div>
+
+    <div *ngIf="!loading && !error" class="glass-panel table-container">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>SKU</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let product of filteredProducts">
+                    <td class="product-cell">
+                        <div class="product-icon">{{ product.name.charAt(0) }}</div>
+                        <div class="name-col">
+                            <span class="name">{{ product.name }}</span>
+                            <span class="desc">{{ product.description | slice:0:30 }}{{ product.description?.length > 30
+                                ? '...' : '' }}</span>
+                        </div>
+                    </td>
+                    <td>{{ product.sku }}</td>
+                    <td><span class="category-tag">{{ product.category }}</span></td>
+                    <td class="price">₹{{ product.price | number:'1.2-2' }}</td>
+                    <td>
+                        <span [class.text-danger]="product.quantity <= product.lowStockThreshold">
+                            {{ product.quantity }}
+                        </span>
+                    </td>
+                    <td>
+                        <span class="status-badge" [class.in-stock]="product.quantity > product.lowStockThreshold"
+                            [class.low-stock]="product.quantity <= product.lowStockThreshold && product.quantity > 0"
+                            [class.out-stock]="product.quantity === 0">
+                            {{ product.quantity === 0 ? 'Out of Stock' : (product.quantity <= product.lowStockThreshold
+                                ? 'Low Stock' : 'In Stock' ) }} </span>
+                    </td>
+                    <td class="actions-cell">
+                        <button class="icon-btn-sm" [routerLink]="['/products/edit', product._id]" title="Edit">
+                            <span class="material-icons">edit</span>
+                        </button>
+                        <button class="icon-btn-sm delete" (click)="deleteProduct(product._id)" title="Delete">
+                            <span class="material-icons">delete</span>
+                        </button>
+                    </td>
+                </tr>
+                <tr *ngIf="products.length === 0" class="empty-state">
+                    <td colspan="7">
+                        <span class="material-icons">inventory_2</span>
+                        <p>No products found. Add your first product!</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

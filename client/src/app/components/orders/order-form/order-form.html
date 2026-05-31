@@ -1,0 +1,103 @@
+<div class="order-container">
+    <!-- Left Side: Product Selection -->
+    <div class="selection-panel glass-panel">
+        <h2>New Order</h2>
+
+        <div class="customer-section">
+            <div class="toggle-row">
+                <label class="switch-label">
+                    <input type="checkbox" [(ngModel)]="isNewCustomer">
+                    <span class="label-text">New Customer?</span>
+                </label>
+            </div>
+
+            <div *ngIf="!isNewCustomer" class="form-group">
+                <label>Select Customer</label>
+                <select [(ngModel)]="selectedCustomer" class="input-control">
+                    <option value="">Walk-in Customer</option>
+                    <option *ngFor="let c of customers" [value]="c._id">{{ c.name }}</option>
+                </select>
+            </div>
+
+            <div *ngIf="isNewCustomer" class="new-customer-form">
+                <div class="form-group">
+                    <label>Customer Name *</label>
+                    <input type="text" [(ngModel)]="newCustomerData.name" class="input-control" placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="text" [(ngModel)]="newCustomerData.phone" class="input-control"
+                        placeholder="+1 234 567 8900">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" [(ngModel)]="newCustomerData.email" class="input-control"
+                        placeholder="john@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Address</label>
+                    <input type="text" [(ngModel)]="newCustomerData.address" class="input-control"
+                        placeholder="123 Main St">
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="delivery">Expected Delivery Date</label>
+            <input type="date" [(ngModel)]="deliveryDate" class="input-control">
+        </div>
+
+        <div class="form-group">
+            <label>Add Product</label>
+            <div class="add-product-row">
+                <select [(ngModel)]="selectedProduct" class="input-control">
+                    <option value="" disabled>Select a product...</option>
+                    <option *ngFor="let p of products" [value]="p._id">
+                        {{ p.name }} (₹{{ p.price }}) - Stock: {{ p.quantity }}
+                    </option>
+                </select>
+                <button (click)="addToCart()" class="btn btn-primary btn-icon">
+                    <span class="material-icons">add</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Side: Cart -->
+    <div class="cart-panel glass-panel">
+        <h3>Current Order</h3>
+
+        <div class="cart-items">
+            <div *ngIf="cart.length === 0" class="empty-cart">
+                <span class="material-icons">shopping_cart_checkout</span>
+                <p>Cart is empty</p>
+            </div>
+
+            <div *ngFor="let item of cart; let i = index" class="cart-item">
+                <div class="item-info">
+                    <span class="item-name">{{ item.name }}</span>
+                    <span class="item-price">₹{{ item.price }} x {{ item.quantity }}</span>
+                </div>
+                <div class="item-actions">
+                    <button class="qty-btn" (click)="updateQuantity(item, -1)">-</button>
+                    <span>{{ item.quantity }}</span>
+                    <button class="qty-btn" (click)="updateQuantity(item, 1)">+</button>
+                    <button class="delete-btn" (click)="removeFromCart(i)">
+                        <span class="material-icons">close</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="cart-summary">
+            <div class="total-row">
+                <span>Total</span>
+                <span class="total-amount">₹{{ totalAmount | number:'1.2-2' }}</span>
+            </div>
+            <button class="btn btn-primary full-width" [disabled]="cart.length === 0 || loading"
+                (click)="submitOrder()">
+                {{ loading ? 'Processing...' : 'Complete Order' }}
+            </button>
+        </div>
+    </div>
+</div>

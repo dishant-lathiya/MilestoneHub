@@ -1,0 +1,69 @@
+<div class="modal-overlay" (click)="onClose()">
+    <div class="receipt-card" (click)="$event.stopPropagation()">
+        <div class="receipt-header">
+            <div class="brand">{{ shopConfig?.shopName || 'SET SHOP NAME IN SETTINGS' }}</div>
+            <div class="subtitle mobile">Mob: {{ shopConfig?.shopPhone || 'No Mobile Set' }}</div>
+            <div class="subtitle address" *ngIf="shopConfig?.shopAddress">{{ shopConfig.shopAddress }}</div>
+        </div>
+
+        <div class="divider-dashed"></div>
+
+        <div class="receipt-details">
+            <div class="detail-row">
+                <span class="label">Receipt #:</span>
+                <span class="value">{{ receiptId }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">Date:</span>
+                <span class="value">{{ order.createdAt | date:'dd/MM/yyyy' }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">Time:</span>
+                <span class="value">{{ order.createdAt | date:'hh:mm a' }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">Staff:</span>
+                <span class="value">{{ order.createdBy?.name || 'Admin' }}</span>
+            </div>
+        </div>
+
+        <div class="divider-dashed"></div>
+
+        <div class="customer-info">
+            <div class="label">Customer:</div>
+            <div class="cust-name">{{ order.customer?.name || order.customerName || 'Walk-in Customer' }}</div>
+        </div>
+
+        <div class="items-list">
+            <div class="item-header">
+                <span>Item</span>
+                <span>Qty</span>
+                <span>Total</span>
+            </div>
+            <div class="item-row" *ngFor="let item of order.products">
+                <span class="name">{{ item.name }}</span>
+                <span class="qty">{{ item.quantity }}</span>
+                <span class="total">₹{{ item.price * item.quantity | number:'1.2-2' }}</span>
+            </div>
+        </div>
+
+        <div class="divider-dashed"></div>
+
+        <div class="receipt-summary">
+            <div class="total-row">
+                <span>GRAND TOTAL</span>
+                <span class="amount">₹{{ order.totalAmount | number:'1.2-2' }}</span>
+            </div>
+        </div>
+
+        <div class="receipt-footer">
+            <div class="thank-you">THANK YOU FOR YOUR VISIT!</div>
+            <div class="msg">Hope to see you again soon.</div>
+        </div>
+
+        <div class="not-printable btns">
+            <button class="btn btn-primary" (click)="printReceipt()">Print Receipt</button>
+            <button class="btn btn-secondary" (click)="onClose()">Close</button>
+        </div>
+    </div>
+</div>

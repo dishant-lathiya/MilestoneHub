@@ -1,0 +1,77 @@
+<div class="reports-container glass-panel">
+    <div class="header">
+        <h1>Daily Report</h1>
+        <div class="controls">
+            <input type="date" [ngModel]="currentDate" (change)="onDateChange($event)" class="date-picker">
+            <div class="actions">
+                <button class="btn btn-secondary" (click)="downloadReport()" [disabled]="!reportData">
+                    <span class="material-icons">download</span> Download
+                </button>
+                <button class="btn btn-primary" (click)="refreshReports()" [disabled]="loading">
+                    <span class="material-icons" [class.spin]="loading">refresh</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div *ngIf="loading" class="loading-state">
+        <p>Loading report data...</p>
+    </div>
+
+    <div *ngIf="!loading && reportData" class="reports-content">
+        <!-- Key Metrics -->
+        <div class="metrics-grid">
+            <!-- Supplies Received -->
+            <div class="metric-card glass-panel">
+                <div class="icon-container info">
+                    <span class="material-icons">local_shipping</span>
+                </div>
+                <div class="metric-info">
+                    <h3>Supplies Received</h3>
+                    <div class="metric-value">{{ reportData.in.count }} <span class="unit">Transactions</span></div>
+                    <div class="metric-sub">
+                        <span class="label">Quantity:</span> {{ reportData.in.quantity }}
+                    </div>
+                    <div class="metric-total cost">
+                        - ₹{{ reportData.in.amount | number:'1.2-2' }}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sales Made -->
+            <div class="metric-card glass-panel">
+                <div class="icon-container success">
+                    <span class="material-icons">shopping_bag</span>
+                </div>
+                <div class="metric-info">
+                    <h3>Sales Made</h3>
+                    <div class="metric-value">{{ reportData.out.count }} <span class="unit">Orders</span></div>
+                    <div class="metric-sub">
+                        <span class="label">Quantity:</span> {{ reportData.out.quantity }}
+                    </div>
+                    <div class="metric-total revenue">
+                        + ₹{{ reportData.out.amount | number:'1.2-2' }}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Net Profit -->
+            <div class="metric-card glass-panel">
+                <div class="icon-container" [class.success]="reportData.profit >= 0"
+                    [class.danger]="reportData.profit < 0">
+                    <span class="material-icons">attach_money</span>
+                </div>
+                <div class="metric-info">
+                    <h3>Daily Net Flow</h3>
+                    <div class="metric-value big" [class.text-success]="reportData.profit >= 0"
+                        [class.text-danger]="reportData.profit < 0">
+                        {{ reportData.profit >= 0 ? '+' : '' }}₹{{ reportData.profit | number:'1.2-2' }}
+                    </div>
+                    <div class="metric-sub">
+                        Revenue - Cost
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

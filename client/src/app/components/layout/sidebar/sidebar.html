@@ -1,0 +1,56 @@
+<aside class="sidebar glass-panel">
+    <div class="logo">
+        <span class="material-icons">flag</span>
+        <h2>{{ shopConfig?.shopName || 'MilestoneHub' }}</h2>
+    </div>
+
+    <nav class="nav-links">
+        <a *ngIf="isAdmin" routerLink="/dashboard" routerLinkActive="active" class="nav-item">
+            <span class="material-icons">dashboard</span>
+            <span>Dashboard</span>
+        </a>
+        <a *ngIf="isAdmin" routerLink="/products" routerLinkActive="active" class="nav-item">
+            <span class="material-icons">category</span>
+            <span>Products</span>
+        </a>
+        <a routerLink="/stock" routerLinkActive="active" class="nav-item">
+            <span class="material-icons">inventory</span>
+            <span>Stock</span>
+        </a>
+        <a routerLink="/transactions" routerLinkActive="active" class="nav-item">
+            <span class="material-icons">history</span>
+            <span>History</span>
+        </a>
+        <a *ngIf="isAdmin" routerLink="/suppliers" routerLinkActive="active" class="nav-item">
+            <span class="material-icons">local_shipping</span>
+            <span>Suppliers</span>
+        </a>
+        <a routerLink="/orders" routerLinkActive="active" class="nav-item">
+            <span class="material-icons">shopping_cart</span>
+            <span>Orders</span>
+        </a>
+        <a *ngIf="isAdmin" routerLink="/customers" routerLinkActive="active" class="nav-item">
+            <span class="material-icons">people</span>
+            <span>Customers</span>
+        </a>
+        <a *ngIf="isAdmin" routerLink="/reports" routerLinkActive="active" class="nav-item">
+            <span class="material-icons">analytics</span>
+            <span>Reports</span>
+        </a>
+        <a *ngIf="isAdmin" routerLink="/staff" routerLinkActive="active" class="nav-item">
+            <span class="material-icons">badge</span>
+            <span>Staff</span>
+        </a>
+    </nav>
+
+    <div class="user-profile">
+        <div class="avatar">{{ currentUser?.name?.charAt(0) || 'U' }}</div>
+        <div class="info">
+            <p class="name">{{ currentUser?.name || 'User' }}</p>
+            <p class="role">{{ currentUser?.role || 'Staff' }}</p>
+        </div>
+        <button class="logout-btn" (click)="logout()">
+            <span class="material-icons">logout</span>
+        </button>
+    </div>
+</aside>

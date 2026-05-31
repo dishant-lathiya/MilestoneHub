@@ -1,0 +1,142 @@
+<div class="dashboard-container">
+    <div class="stats-grid">
+        <div class="stat-card glass-panel">
+            <div class="icon-container primary">
+                <span class="material-icons">inventory_2</span>
+            </div>
+            <div class="stat-info">
+                <h3>Total Products</h3>
+                <p class="value">{{ stats.totalProducts }}</p>
+                <span class="trend positive">Alive items</span>
+            </div>
+        </div>
+
+        <div class="stat-card glass-panel">
+            <div class="icon-container warning">
+                <span class="material-icons">warning</span>
+            </div>
+            <div class="stat-info">
+                <h3>Low Stock Alerts</h3>
+                <p class="value">{{ stats.lowStockCount }}</p>
+                <span class="trend" [class.negative]="stats.lowStockCount > 0"
+                    [class.positive]="stats.lowStockCount === 0">
+                    {{ stats.lowStockCount > 0 ? 'Needs attention' : 'All good' }}
+                </span>
+            </div>
+        </div>
+
+        <div class="stat-card glass-panel">
+            <div class="icon-container success">
+                <span class="material-icons">attach_money</span>
+            </div>
+            <div class="stat-info">
+                <h3>Inventory Value</h3>
+                <p class="value">₹{{ stats.inventoryValue | number:'1.2-2' }}</p>
+                <span class="trend positive">Total Asset Value</span>
+            </div>
+        </div>
+
+        <div class="stat-card glass-panel">
+            <div class="icon-container info">
+                <span class="material-icons">category</span>
+            </div>
+            <div class="stat-info">
+                <h3>Categories</h3>
+                <p class="value">{{ stats.categoryStats?.length || 0 }}</p>
+                <span class="trend positive">Active Categories</span>
+            </div>
+        </div>
+    </div>
+
+    <div *ngIf="pendingOrders.length > 0" class="pending-orders-section glass-panel">
+        <div class="panel-header">
+            <h2>
+                <span class="material-icons warning-text">pending_actions</span>
+                Pending Orders
+            </h2>
+            <button class="btn btn-text" routerLink="/orders">View All</button>
+        </div>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Order #</th>
+                    <th>Customer</th>
+                    <th>Items</th>
+                    <th>Total</th>
+                    <th>Due Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let order of pendingOrders" class="pending-row">
+                    <td class="id-cell">#{{ order._id | slice:-6 }}</td>
+                    <td>{{ order.customer?.name || order.customerName || 'Walk-in' }}</td>
+                    <td>{{ order.products.length }} Items</td>
+                    <td class="amount">₹{{ order.totalAmount | number:'1.2-2' }}</td>
+                    <td>{{ order.expectedDeliveryDate | date:'mediumDate' }}</td>
+                    <td>
+                        <span class="badge warning">Pending</span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="dashboard-content">
+        <div class="recent-transactions glass-panel">
+            <div class="panel-header">
+                <h2>Recent Transactions</h2>
+                <button class="btn btn-text" routerLink="/transactions">View All</button>
+            </div>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Type</th>
+                        <th>Quantity</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let t of stats.recentTransactions">
+                        <td>{{ t.product?.name || 'Unknown Product' }}</td>
+                        <td>
+                            <span class="badge" [class.in]="t.type === 'IN'" [class.out]="t.type === 'OUT'">
+                                {{ t.type }}
+                            </span>
+                        </td>
+                        <td>{{ t.quantity }}</td>
+                        <td>{{ t.createdAt | date:'mediumDate' }}</td>
+                        <td>
+                            <span class="status-dot completed"></span> Completed
+                        </td>
+                    </tr>
+                    <tr *ngIf="!stats.recentTransactions?.length">
+                        <td colspan="5" class="text-center" style="padding: 2rem; color: var(--text-muted);">
+                            No recent transactions
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="quick-actions glass-panel">
+            <h2>Quick Actions</h2>
+            <div class="action-buttons">
+                <button class="action-btn" routerLink="/products/new">
+                    <span class="material-icons">add_box</span>
+                    Add Product
+                </button>
+                <button class="action-btn" routerLink="/orders/new">
+                    <span class="material-icons">shopping_bag</span>
+                    New Order
+                </button>
+                <button class="action-btn" routerLink="/customers/new">
+                    <span class="material-icons">person_add</span>
+                    Add Customer
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

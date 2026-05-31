@@ -1,0 +1,55 @@
+<div class="list-container">
+    <div class="list-header glass-panel">
+        <div class="title-section">
+            <h2>Suppliers</h2>
+            <p>Manage your product sources</p>
+        </div>
+        <div class="actions">
+            <button routerLink="/suppliers/new" class="btn btn-primary">
+                <span class="material-icons">local_shipping</span>
+                Add Supplier
+            </button>
+        </div>
+    </div>
+
+    <div *ngIf="!loading" class="glass-panel table-container">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Company Name</th>
+                    <th>Contact Person</th>
+                    <th>Contact Info</th>
+                    <th>Address</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let supplier of suppliers">
+                    <td class="font-bold">{{ supplier.name }}</td>
+                    <td>{{ supplier.contactPerson || 'N/A' }}</td>
+                    <td>
+                        <div class="contact-stack">
+                            <span *ngIf="supplier.email">{{ supplier.email }}</span>
+                            <span *ngIf="supplier.phone">{{ supplier.phone }}</span>
+                        </div>
+                    </td>
+                    <td>{{ supplier.address || 'N/A' }}</td>
+                    <td class="actions-cell">
+                        <button class="icon-btn-sm" [routerLink]="['/suppliers/edit', supplier._id]">
+                            <span class="material-icons">edit</span>
+                        </button>
+                        <button class="icon-btn-sm delete" (click)="deleteSupplier(supplier._id)">
+                            <span class="material-icons">delete</span>
+                        </button>
+                    </td>
+                </tr>
+                <tr *ngIf="suppliers.length === 0" class="empty-state">
+                    <td colspan="5">
+                        <span class="material-icons">local_shipping</span>
+                        <p>No suppliers found.</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

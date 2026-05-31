@@ -1,0 +1,217 @@
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 2rem;
+}
+
+.receipt-card {
+    background: #fff;
+    color: #1a1a1a;
+    width: 100%;
+    max-width: 380px;
+    padding: 2.5rem 2rem;
+    border-radius: 4px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    font-family: 'JetBrains Mono', 'Courier New', Courier, monospace;
+    position: relative;
+}
+
+.receipt-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.brand {
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: #000;
+    text-transform: uppercase;
+    line-height: 1.2;
+}
+
+.subtitle {
+    font-size: 0.8rem;
+    color: #333;
+    margin-top: 2px;
+    font-weight: 600;
+}
+
+.subtitle.mobile {
+    font-size: 0.9rem;
+    color: #000;
+    margin-top: 5px;
+}
+
+.subtitle.address {
+    font-size: 0.7rem;
+    color: #666;
+    margin-top: 3px;
+    font-weight: 400;
+    max-width: 250px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.divider-dashed {
+    border-top: 1px dashed #ccc;
+    margin: 1.25rem 0;
+}
+
+.receipt-details {
+    font-size: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+}
+
+.detail-row .label {
+    color: #666;
+}
+
+.detail-row .value {
+    font-weight: 700;
+}
+
+.customer-info {
+    margin-bottom: 1rem;
+}
+
+.customer-info .label {
+    font-size: 0.75rem;
+    color: #666;
+    margin-bottom: 2px;
+}
+
+.cust-name {
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.items-list {
+    margin: 1.5rem 0;
+}
+
+.item-header {
+    display: grid;
+    grid-template-columns: 1fr 40px 80px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #666;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.25rem;
+    border-bottom: 1px solid #eee;
+}
+
+.item-row {
+    display: grid;
+    grid-template-columns: 1fr 40px 80px;
+    font-size: 0.85rem;
+    margin-bottom: 0.5rem;
+}
+
+.item-row .qty {
+    text-align: center;
+}
+
+.item-row .total {
+    text-align: right;
+    font-weight: 700;
+}
+
+.receipt-summary {
+    margin: 1rem 0;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.1rem;
+    font-weight: 800;
+}
+
+.receipt-footer {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+.thank-you {
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.msg {
+    font-size: 0.75rem;
+    color: #666;
+}
+
+.btns {
+    margin-top: 2rem;
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.btn {
+    padding: 0.6rem 1.25rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+}
+
+.btn-primary {
+    background: #6366f1;
+    color: white;
+}
+
+.btn-secondary {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+@media print {
+    .not-printable {
+        display: none !important;
+    }
+
+    .modal-overlay {
+        background: transparent !important;
+        backdrop-filter: none !important;
+        padding: 0 !important;
+    }
+
+    body * {
+        visibility: hidden;
+    }
+
+    .modal-overlay,
+    .modal-overlay * {
+        visibility: visible;
+    }
+
+    .receipt-card {
+        position: absolute;
+        left: 0;
+        top: 0;
+        box-shadow: none !important;
+        margin: 0 !important;
+        padding: 1rem !important;
+    }
+}

@@ -1,0 +1,48 @@
+<header class="header glass-panel">
+    <div class="search-bar" style="visibility: hidden;">
+        <!-- Search Removed -->
+    </div>
+
+    <div class="actions">
+        <div class="notification-container">
+            <button class="icon-btn" (click)="toggleDropdown()" [class.active]="showDropdown">
+                <span class="material-icons">notifications</span>
+                <span *ngIf="unreadCount > 0" class="badge">{{ unreadCount }}</span>
+            </button>
+
+            <div *ngIf="showDropdown" class="dropdown-menu glass-panel">
+                <div class="dropdown-header">
+                    <h3>Notifications</h3>
+                    <span class="count">{{ unreadCount }} New</span>
+                </div>
+
+                <div class="dropdown-content">
+                    <ng-container *ngIf="notifications.length > 0; else noNotifs">
+                        <div *ngFor="let n of notifications" class="notification-item" [routerLink]="n.link"
+                            (click)="showDropdown = false">
+                            <div class="icon-box" [ngClass]="n.type">
+                                <span class="material-icons">
+                                    {{ n.type === 'warning' ? 'warning' : 'info' }}
+                                </span>
+                            </div>
+                            <div class="notif-details">
+                                <p class="message">{{ n.message }}</p>
+                                <span class="time">{{ n.time | date:'shortTime' }}</span>
+                            </div>
+                        </div>
+                    </ng-container>
+                    <ng-template #noNotifs>
+                        <div class="empty-state">
+                            <span class="material-icons">notifications_off</span>
+                            <p>No new notifications</p>
+                        </div>
+                    </ng-template>
+                </div>
+            </div>
+        </div>
+
+        <button class="icon-btn" routerLink="/settings">
+            <span class="material-icons">settings</span>
+        </button>
+    </div>
+</header>

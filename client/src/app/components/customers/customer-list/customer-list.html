@@ -1,0 +1,71 @@
+<div class="list-container">
+    <div class="list-header glass-panel">
+        <div class="title-section">
+            <h2>Customers</h2>
+            <p>Manage your client base</p>
+        </div>
+        <div class="actions">
+            <div class="search-box">
+                <span class="material-icons">search</span>
+                <input type="text" [(ngModel)]="searchQuery" placeholder="Search by name, email or phone...">
+            </div>
+            <button routerLink="/customers/new" class="btn btn-primary">
+                <span class="material-icons">person_add</span>
+                Add Customer
+            </button>
+        </div>
+    </div>
+
+    <div *ngIf="loading" class="loading-state">
+        <div class="spinner"></div>
+        <p>Loading customers...</p>
+    </div>
+
+    <div *ngIf="error" class="error-message">
+        {{ error }}
+    </div>
+
+    <div *ngIf="!loading && !error" class="glass-panel table-container">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Contact Info</th>
+                    <th>Address</th>
+                    <th>Total Purchases</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let customer of filteredCustomers">
+                    <td class="customer-cell">
+                        <div class="avatar-sm">{{ customer.name.charAt(0) }}</div>
+                        <span class="name">{{ customer.name }}</span>
+                    </td>
+                    <td>
+                        <div class="contact-info">
+                            <span *ngIf="customer.email">{{ customer.email }}</span>
+                            <span *ngIf="customer.phone" class="phone">{{ customer.phone }}</span>
+                        </div>
+                    </td>
+                    <td>{{ customer.address || 'N/A' }}</td>
+                    <td>{{ customer.totalPurchases }}</td>
+                    <td class="actions-cell">
+                        <button class="icon-btn-sm" [routerLink]="['/customers/edit', customer._id]" title="Edit">
+                            <span class="material-icons">edit</span>
+                        </button>
+                        <button class="icon-btn-sm delete" (click)="deleteCustomer(customer._id)" title="Delete">
+                            <span class="material-icons">delete</span>
+                        </button>
+                    </td>
+                </tr>
+                <tr *ngIf="customers.length === 0" class="empty-state">
+                    <td colspan="5">
+                        <span class="material-icons">people_outline</span>
+                        <p>No customers found. Add your first customer!</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

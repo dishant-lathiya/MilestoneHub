@@ -1,0 +1,63 @@
+<div class="stock-container">
+    <div class="header glass-panel">
+        <h2>Stock Inventory</h2>
+        <div class="summary">
+            <div class="metric">
+                <label>Total Value</label>
+                <span>₹{{ totalValue | number:'1.2-2' }}</span>
+            </div>
+            <div class="metric">
+                <label>Total Items</label>
+                <span>{{ products.length }}</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="filter-bar glass-panel">
+        <span>Filter by Category:</span>
+        <div class="categories">
+            <button *ngFor="let cat of categories" (click)="filterByCategory(cat)"
+                [class.active]="selectedCategory === cat" class="cat-btn">
+                {{ cat }}
+            </button>
+        </div>
+    </div>
+
+    <div *ngIf="loading" class="loading">Loading stock data...</div>
+
+    <div *ngIf="!loading" class="table-container glass-panel">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th>Supplier</th>
+                    <th>Price</th>
+                    <th>In Stock</th>
+                    <th>Stock Value</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let product of filteredProducts">
+                    <td class="product-cell">
+                        <div class="initial">{{ product.name.charAt(0) }}</div>
+                        {{ product.name }}
+                    </td>
+                    <td><span class="tag">{{ product.category }}</span></td>
+                    <td>{{ product.supplier || 'N/A' }}</td>
+                    <td>₹{{ product.price }}</td>
+                    <td [class.highlight]="product.quantity <= product.lowStockThreshold">{{ product.quantity }}</td>
+                    <td>₹{{ product.price * product.quantity | number:'1.2-2' }}</td>
+                    <td>
+                        <span class="status-badge" [class.in-stock]="product.quantity > product.lowStockThreshold"
+                            [class.low-stock]="product.quantity <= product.lowStockThreshold && product.quantity > 0"
+                            [class.out-stock]="product.quantity === 0">
+                            {{ product.quantity === 0 ? 'Out of Stock' : (product.quantity <= product.lowStockThreshold
+                                ? 'Low Stock' : 'In Stock' ) }} </span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

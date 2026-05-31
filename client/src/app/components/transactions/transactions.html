@@ -1,0 +1,89 @@
+<div class="list-container">
+    <div class="list-header glass-panel">
+        <div class="title-section">
+            <h2>Transaction History</h2>
+            <p>Complete record of stock movements (IN/OUT)</p>
+        </div>
+        <div class="actions">
+            <div class="search-box">
+                <span class="material-icons">search</span>
+                <input type="text" [(ngModel)]="searchQuery" placeholder="Search by product or type...">
+            </div>
+        </div>
+    </div>
+
+    <div *ngIf="loading" class="loading-state">
+        <div class="spinner"></div>
+        <p>Loading history...</p>
+    </div>
+
+    <div *ngIf="error" class="error-message">
+        {{ error }}
+    </div>
+
+    <div *ngIf="!loading && !error" class="glass-panel table-container">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th class="date-header">Date & Time</th>
+                    <th>Inventory Item</th>
+                    <th class="center">Type</th>
+                    <th class="center">Qty</th>
+                    <th>Value</th>
+                    <th>Source / Reference</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let t of filteredTransactions" class="history-row">
+                    <td class="date-cell">
+                        <div class="date-info">
+                            <span class="day">{{ (t.createdAt || t.date) | date:'dd MMM yyyy' }}</span>
+                            <span class="time">{{ (t.createdAt || t.date) | date:'hh:mm a' }}</span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="product-info">
+                            <span class="p-name">{{ t.product?.name || 'Unknown Item' }}</span>
+                            <span class="p-sku">SKU: {{ t.product?.sku || 'N/A' }}</span>
+                        </div>
+                    </td>
+                    <td class="center">
+                        <span class="badge-rounded" [class.in]="t.type === 'IN'" [class.out]="t.type === 'OUT'">
+                            {{ t.type }}
+                        </span>
+                    </td>
+                    <td class="qty-cell center">
+                        <span class="qty-pill">{{ t.quantity }}</span>
+                    </td>
+                    <td class="amount-cell">
+                        <span class="amount">₹{{ (t.totalAmount || 0) | number:'1.2-2' }}</span>
+                    </td>
+                    <td>
+                        <div class="ref-container" [class.order]="t.relatedOrder">
+                            <span class="material-icons ref-icon">
+                                {{ t.relatedOrder ? 'shopping_cart' : 'auto_fix_high' }}
+                            </span>
+                            <div class="ref-details">
+                                <span class="ref-link" *ngIf="t.relatedOrder">
+                                    #{{ (t.relatedOrder._id || t.relatedOrder) | slice:-6 }}
+                                </span>
+                                <span class="ref-text" *ngIf="!t.relatedOrder">
+                                    Manual Adjustment
+                                </span>
+                                <span class="ref-sub" *ngIf="t.relatedOrder?.customerName">
+                                    {{ t.relatedOrder.customerName }}
+                                </span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr *ngIf="filteredTransactions.length === 0" class="empty-state">
+                    <td colspan="6">
+                        <span class="material-icons">history_toggle_off</span>
+                        <p>No activity logs found for your search.</p>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

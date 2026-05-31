@@ -1,0 +1,73 @@
+<div class="staff-container glass-panel">
+    <div class="header">
+        <h1>Staff Management</h1>
+        <button class="btn btn-primary" (click)="toggleForm()">
+            <span class="material-icons">add</span> Add New Staff
+        </button>
+    </div>
+
+    <!-- Add Staff Form -->
+    <div *ngIf="showForm" class="add-staff-form glass-panel">
+        <h3>Add New Staff Member</h3>
+        <form [formGroup]="staffForm" (ngSubmit)="onSubmit()">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" formControlName="name" placeholder="Full Name">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" formControlName="email" placeholder="email@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" formControlName="password" placeholder="••••••••">
+                </div>
+                <!-- Role is technically always staff for now via UI, or we can add select -->
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" (click)="toggleForm()">Cancel</button>
+                <button type="submit" class="btn btn-primary" [disabled]="staffForm.invalid">Create Staff</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Staff List -->
+    <div class="staff-list-card">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Staff Member</th>
+                    <th>Email Address</th>
+                    <th>Access Role</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let user of users">
+                    <td>
+                        <div class="user-cell">
+                            <div class="avatar-small">{{ user.name.charAt(0) }}</div>
+                            <div class="user-details">
+                                <span class="user-info-name">{{ user.name }}</span>
+                                <span class="user-info-role">Active Staff</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td>{{ user.email }}</td>
+                    <td>
+                        <span class="badge" [class.admin]="user.role === 'admin'" [class.staff]="user.role === 'staff'">
+                            {{ user.role }}
+                        </span>
+                    </td>
+                    <td>
+                        <button class="btn-icon delete" (click)="deleteUser(user._id)"
+                            *ngIf="user.role !== 'admin' || user._id !== currentUser._id" title="Remove Staff Member">
+                            <span class="material-icons">delete</span>
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

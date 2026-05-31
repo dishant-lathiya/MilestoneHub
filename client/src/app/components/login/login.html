@@ -1,0 +1,39 @@
+<div class="login-container">
+    <div class="login-card glass-panel">
+        <div class="logo">
+            <span class="material-icons">flag</span>
+            <h2>Milestone<span class="highlight">Hub</span></h2>
+        </div>
+        <p class="brand-slogan">Turning project goals into visible progress</p>
+        <h3>Welcome Back</h3>
+        <p class="subtitle">Enter your credentials to access your account</p>
+
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" autocomplete="off">
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input id="email" type="email" formControlName="email" placeholder="Enter your email address">
+                <span class="error-text" *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.invalid">
+                    Please enter a valid email
+                </span>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input id="password" type="password" formControlName="password" placeholder="Enter your password">
+                <span class="error-text"
+                    *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.invalid">
+                    Password is required
+                </span>
+            </div>
+
+            <div class="error-message" *ngIf="error">
+                <span class="material-icons">error_outline</span>
+                {{ error }}
+            </div>
+
+            <button type="submit" class="btn btn-primary full-width" [disabled]="loginForm.invalid || loading">
+                {{ loading ? 'Signing in...' : 'Sign In' }}
+            </button>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,76 @@
+<div class="list-container">
+    <div class="list-header glass-panel">
+        <div>
+            <h2>Orders</h2>
+            <p>Track customer purchases</p>
+        </div>
+        <button routerLink="/orders/new" class="btn btn-primary">
+            <span class="material-icons">add_shopping_cart</span>
+            New Order
+        </button>
+    </div>
+
+    <div class="tabs">
+        <button [class.active]="currentTab === 'All'" (click)="setTab('All')">All Orders</button>
+        <button [class.active]="currentTab === 'Pending'" (click)="setTab('Pending')">Pending</button>
+        <button [class.active]="currentTab === 'Completed'" (click)="setTab('Completed')">Completed</button>
+        <button [class.active]="currentTab === 'Cancelled'" (click)="setTab('Cancelled')">Cancelled</button>
+    </div>
+
+    <div class="glass-panel table-container">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Items</th>
+                    <th>Total</th>
+                    <th>Ordered Date</th>
+                    <th>Delivery Date</th>
+                    <th>Processed By</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let order of filteredOrders" [class.pending-row]="order.status === 'Pending'">
+                    <td class="id-cell">#{{ order._id | slice:-6 }}</td>
+                    <td>{{ order.customer?.name || order.customerName || 'Walk-in Customer' }}</td>
+                    <td>{{ order.products.length }} Items</td>
+                    <td class="amount">₹{{ order.totalAmount | number:'1.2-2' }}</td>
+                    <td>{{ order.createdAt | date:'short' }}</td>
+                    <td>{{ order.expectedDeliveryDate ? (order.expectedDeliveryDate | date:'mediumDate') : 'Immediate'
+                        }}</td>
+                    <td>
+                        <div class="staff-tag">
+                            <span class="material-icons">person</span>
+                            {{ order.createdBy?.name || 'Admin' }}
+                        </div>
+                    </td>
+                    <td>
+                        <span class="badge" [class.success]="order.status === 'Completed'"
+                            [class.warning]="order.status === 'Pending'" [class.danger]="order.status === 'Cancelled'">
+                            {{ order.status || 'Completed' }}
+                        </span>
+                    </td>
+                    <td>
+                        <button class="btn-sm primary" (click)="showReceipt(order)" title="View Receipt">
+                            <span class="material-icons">receipt</span>
+                        </button>
+                        <button *ngIf="order.status === 'Pending'" (click)="markAsCompleted(order._id)"
+                            class="btn-sm success" title="Mark as Completed">
+                            <span class="material-icons">check_circle</span>
+                        </button>
+                    </td>
+                </tr>
+                <tr *ngIf="filteredOrders.length === 0" class="empty">
+                    <td colspan="8">No orders found.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Receipt Modal -->
+    <app-receipt-modal *ngIf="selectedOrderForReceipt" [order]="selectedOrderForReceipt" (close)="closeReceipt()">
+    </app-receipt-modal>
+</div>

@@ -1,0 +1,74 @@
+<div class="form-container glass-panel">
+    <div class="form-header">
+        <h2>{{ isEditMode ? 'Edit Product' : 'Add New Product' }}</h2>
+        <p>Fill in the details below to {{ isEditMode ? 'update the' : 'add a new' }} product.</p>
+    </div>
+
+    <div *ngIf="error" class="error-message">
+        {{ error }}
+    </div>
+
+    <form [formGroup]="productForm" (ngSubmit)="onSubmit()" class="product-form">
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="name">Product Name *</label>
+                <input id="name" type="text" formControlName="name" placeholder="E.g. Wireless Mouse"
+                    [class.invalid]="productForm.get('name')?.invalid && productForm.get('name')?.touched">
+                <span class="error-text"
+                    *ngIf="productForm.get('name')?.invalid && productForm.get('name')?.touched">Name is required</span>
+            </div>
+
+            <div class="form-group">
+                <label for="sku">SKU (Stock Keeping Unit) *</label>
+                <input id="sku" type="text" formControlName="sku" placeholder="E.g. WM-001"
+                    [class.invalid]="productForm.get('sku')?.invalid && productForm.get('sku')?.touched">
+                <span class="error-text" *ngIf="productForm.get('sku')?.invalid && productForm.get('sku')?.touched">SKU
+                    is required</span>
+            </div>
+
+            <div class="form-group">
+                <label for="category">Category *</label>
+                <input id="category" type="text" formControlName="category" placeholder="E.g. Electronics">
+                <span class="error-text"
+                    *ngIf="productForm.get('category')?.invalid && productForm.get('category')?.touched">Category is
+                    required</span>
+            </div>
+
+            <div class="form-group">
+                <label for="supplier">Supplier</label>
+                <select id="supplier" formControlName="supplier">
+                    <option value="">Select a Supplier</option>
+                    <option *ngFor="let s of suppliers" [value]="s.name">{{ s.name }}</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="price">Price (₹) *</label>
+                <input id="price" type="number" formControlName="price" min="0" step="0.01">
+            </div>
+
+            <div class="form-group">
+                <label for="quantity">Initial Quantity *</label>
+                <input id="quantity" type="number" formControlName="quantity" min="0">
+            </div>
+
+            <div class="form-group">
+                <label for="lowStockThreshold">Low Stock Threshold</label>
+                <input id="lowStockThreshold" type="number" formControlName="lowStockThreshold" min="0">
+            </div>
+        </div>
+
+        <div class="form-group full-width">
+            <label for="description">Description</label>
+            <textarea id="description" formControlName="description" rows="4"
+                placeholder="Product details..."></textarea>
+        </div>
+
+        <div class="form-actions">
+            <button type="button" class="btn btn-secondary" (click)="onCancel()" [disabled]="loading">Cancel</button>
+            <button type="submit" class="btn btn-primary" [disabled]="productForm.invalid || loading">
+                {{ loading ? 'Saving...' : (isEditMode ? 'Update Product' : 'Save Product') }}
+            </button>
+        </div>
+    </form>
+</div>
